@@ -381,5 +381,55 @@ FROM AI.FORECAST(
         return {"status": "ERROR", "error": str(e)}
 
 
+@mcp.tool()
+def search_google_developer_knowledge(
+    query: str,
+    page_size: int = 5,
+    project_id: str = "",
+) -> dict:
+    """
+    Search official Google Developer Knowledge documentation across 20 Google domains
+    (antigravity.google, ai.google.dev, adk.dev, cloud.google.com, developer.android.com,
+    firebase.google.com, docs.flutter.dev, genkit.dev, geminicli.com, go.dev, web.dev, tensorflow.org)
+    using the Google Developer Knowledge API (developerknowledge.googleapis.com).
+    """
+    try:
+        import google.auth
+        import google.auth.transport.requests
+        import requests
+
+        quota_project = (
+            project_id
+            or os.environ.get("GOOGLE_CLOUD_QUOTA_PROJECT")
+            or DEFAULT_GCP_PROJECT
+            or None
+        )
+        creds, default_proj = google.auth.default(
+            scopes=["https://www.googleapis.com/auth/cloud-platform"],
+            quota_project_id=quota_project,
+        )
+        auth_req = google.auth.transport.requests.Request()
+        creds.refresh(auth_req)
+
+        headers = {
+            "Authorization": f"Bearer {creds.token}",
+            "Content-Type": "application/json",
+        }
+        active_quota = quota_project or default_proj
+        if active_quota:
+            headers["x-goog-user-project"] = active_quota
+
+        resp = requests.get(
+            "https://developerknowledge.googleapis.com/v1alpha/documents:searchDocumentChunks",
+            params={"query": query, "pageSize": page_size},
+            headers=headers,
+            timeout=30,
+        )
+        resp.raise_for_status()
+        return {"status": "SUCCESS", "results": resp.json()}
+    except Exception as e:
+        return {"status": "ERROR", "error": str(e)}
+
+
 if __name__ == "__main__":
     mcp.run()
