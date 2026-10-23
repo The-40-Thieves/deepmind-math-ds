@@ -1,6 +1,6 @@
 # deepmind-math-ds
 
-Unified **DeepMind Mathematics, Formal Verification, Graph Theory, Combinatorial Optimization, and Data Science** MCP Server built on [FastMCP](https://github.com/jlowin/fastmcp).
+Unified **DeepMind Mathematics, Formal Verification, Graph Theory, Neural Algorithmic Reasoning, Combinatorial Optimization, and Data Science** MCP Server built on [FastMCP](https://github.com/jlowin/fastmcp).
 
 No embedded LLM, no hardcoded keys, no telemetry: **the caller is the model**.
 
@@ -12,7 +12,7 @@ No embedded LLM, no hardcoded keys, no telemetry: **the caller is the model**.
 | :--- | :--- | :--- |
 | **`solve_alphageometry_ddar`** | DeepMind [AlphaGeometry](https://github.com/google-deepmind/alphageometry) (`DD+AR`) | Runs Deductive Database + Algebraic Rules (`DD+AR`) symbolic deduction on IMO (`imo_ag_30.txt`), JGEX (`jgex_ag_231.txt`), or custom JGEX geometry clauses, with optional LLM-supplied `auxiliary_constructions` (eliminating the 6.5 GB Meliad checkpoint requirement). |
 | **`verify_lean4`** | [Lean 4](https://lean-lang.org/) (`lean` / `elan`) | Compiles and formally verifies mathematical proofs and tactic scripts (`AlphaProof`-style step-by-step verification), flagging any `sorry` axioms. |
-| **`solve_combinatorics_and_graphs`** | `ortools` (CP-SAT), `z3-solver`, `python-sat`, `cvxpy`, `igraph`, `rustworkx`, `networkx`, `torch_geometric`, `sympy`, `jax` | Executes combinatorial optimization, SAT/SMT, semidefinite programming (Lovász $\vartheta$), graph isomorphism/invariants, and tabular ML (`polars`, `lightgbm`, `xgboost`, `catboost`) in an isolated subprocess. |
+| **`solve_combinatorics_and_graphs`** | DeepMind `clrs`, `jraph`, `pgmax`, `dm-haiku` + `ortools` (CP-SAT), `z3-solver`, `python-sat`, `cvxpy`, `igraph`, `rustworkx`, `networkx`, `torch_geometric`, `sympy`, `jax` | Executes combinatorial optimization, SAT/SMT, semidefinite programming (Lovász $\vartheta$), graph isomorphism/invariants, factor graph belief propagation, CLRS algorithmic trajectories, and tabular ML (`polars`, `lightgbm`, `xgboost`, `catboost`) in an isolated subprocess. |
 | **`run_funsearch_eval`** | DeepMind [FunSearch](https://github.com/google-deepmind/funsearch) | Evaluates a candidate `@funsearch.evolve` priority/construction function against an evaluation harness in a sandboxed subprocess with strict timeout. |
 | **`forecast_timesfm_bigquery`** | Google Research **TimesFM 2.0** (`AI.FORECAST`) | Zero-shot foundation time-series forecasting via BigQuery `AI.FORECAST` using Application Default Credentials (ADC) — 0 GB local model weights. |
 

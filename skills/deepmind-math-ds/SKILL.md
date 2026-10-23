@@ -1,6 +1,6 @@
 ---
 name: deepmind-math-ds
-description: Unified skill for Google DeepMind Mathematics (AlphaGeometry DD+AR, AlphaProof/Lean 4, FunSearch), Combinatorial & Graph Theory Solvers (OR-Tools CP-SAT, Z3, PySAT, CVXPY, igraph, rustworkx, PyG, JAX), and Google Research Data Science / ML Engineering Agents (DS-STAR, MLE-STAR, BigQuery TimesFM 2.0).
+description: Unified skill for Google DeepMind Mathematics (AlphaGeometry DD+AR, AlphaProof/Lean 4, FunSearch), DeepMind Graph Theory & Algorithmic Reasoning (CLRS, Jraph, PGMax, Talk-Like-a-Graph), Combinatorial Solvers (OR-Tools CP-SAT, Z3, PySAT, CVXPY, igraph, rustworkx, PyG, JAX), and Google Research Data Science / ML Engineering Agents (DS-STAR, MLE-STAR, BigQuery TimesFM 2.0).
 ---
 
 # DeepMind Math, Graph Theory & Data Science Stack
@@ -9,7 +9,7 @@ Use this skill whenever the user asks to:
 - Prove Olympiad/Euclidean geometry theorems (**AlphaGeometry DD+AR**)
 - Formally verify mathematical proofs (**AlphaProof / Lean 4**)
 - Discover extremal combinatorics constructions, Ramsey graphs, cap sets, or heuristics (**FunSearch**)
-- Solve graph theory, SAT/SMT, MILP, or SDP problems (**OR-Tools CP-SAT, Z3, PySAT, CVXPY, igraph, rustworkx**)
+- Solve graph theory, neural algorithmic reasoning, factor graph inference, SAT/SMT, MILP, or SDP problems (**CLRS, Jraph, PGMax, OR-Tools CP-SAT, Z3, PySAT, CVXPY, igraph, rustworkx**)
 - Run end-to-end data science or Kaggle-style ML engineering pipelines (**DS-STAR**, **MLE-STAR**, **TimesFM 2.0**)
 
 ---
@@ -28,7 +28,8 @@ The `deepmind-math-ds` MCP server (`E:\Developer Box\mcps\deepmind-math-ds\serve
    - **AlphaProof Loop:** Formulate conjectures in Lean 4, run `verify_lean4`, inspect compiler tactic states/errors, and refine until `status == "VALID_PROOF"`.
 
 3. **`solve_combinatorics_and_graphs(python_code, timeout=120)`**
-   - Runs Python 3.13 with all C/Rust solvers and graph backends pre-installed:
+   - Runs Python 3.13 with all C/Rust solvers and DeepMind graph libraries pre-installed:
+     - **DeepMind Graph & Algorithmic Reasoning:** `clrs` (`dm-clrs` 30 classical graph/algorithmic reasoning trajectories), `jraph` (JAX `GraphsTuple` GNNs), `pgmax` (JAX loopy belief propagation on factor graphs), `haiku` (`dm-haiku`), `chex`
      - **SAT / SMT / CP-SAT:** `ortools.sat.python.cp_model`, `z3`, `pysat` (`Glucose3`, `Cadical195`)
      - **Convex / SDP (Lovász $\vartheta$):** `cvxpy` (with `CLARABEL`, `SCS`, `OSQP`, `HIGHS`)
      - **Graph Theory:** `igraph` (VF2 isomorphism, clique number $\omega(G)$, independence number $\alpha(G)$, girth, motifs), `rustworkx`, `networkx`, `torch_geometric`
@@ -50,6 +51,10 @@ The `deepmind-math-ds` MCP server (`E:\Developer Box\mcps\deepmind-math-ds\serve
 | :--- | :--- | :--- |
 | **AlphaGeometry** | `E:\Developer Box\DeepMind\alphageometry` | Symbolic DD+AR theorem prover, `defs.txt`, `rules.txt`, `imo_ag_30.txt`, `jgex_ag_231.txt` |
 | **FunSearch** | `E:\Developer Box\DeepMind\funsearch` | Evolutionary program search (`cap_set`, `cyclic_graphs`, `bin_packing`, `admissible_set`) |
+| **CLRS (DeepMind)** | `E:\Developer Box\DeepMind\clrs` | Neural Algorithmic Reasoning benchmark across 30 classical CLRS graph/sorting/search algorithms |
+| **Jraph (DeepMind)** | `E:\Developer Box\DeepMind\jraph` | DeepMind's Graph Neural Network library in JAX (`GraphsTuple`, message-passing layers) |
+| **PGMax (DeepMind)** | `E:\Developer Box\DeepMind\PGMax` | Factor graphs and loopy belief propagation / max-product inference on discrete variables in JAX |
+| **Talk Like a Graph** | `E:\Developer Box\DeepMind\talk-like-a-graph` | Google Research graph-to-text encoding and graph reasoning benchmark for LLMs |
 | **DS-STAR** | `E:\Developer Box\DeepMind\ds-star` | Multi-agent Data Science (`Analyzer` -> `Planner` -> `Coder` -> `Verifier` -> `Router` -> `Finalyzer`) |
 | **MLE-STAR (ADK)** | `E:\Developer Box\DeepMind\mle-star-adk` | Official Google ADK Machine Learning Engineering agent (`initialization`, `refinement`, `ensemble`, `submission`, data-leakage checker) |
 | **MLE-STAR Examples** | `E:\Developer Box\DeepMind\mle-star` | Example intermediate outputs and final Kaggle solutions from MLE-STAR |
