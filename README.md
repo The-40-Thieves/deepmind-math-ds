@@ -2,6 +2,8 @@
 
 Unified **DeepMind Mathematics, Formal Verification, Graph Theory, Neural Algorithmic Reasoning, Combinatorial Optimization, and Data Science** MCP Server built on [FastMCP](https://github.com/jlowin/fastmcp).
 
+[Project page](https://the40thieves.dev/deepmind-math-ds/) · [Getting started](#installation) · [Issues](https://github.com/The-40-Thieves/deepmind-math-ds/issues)
+
 No embedded LLM, no hardcoded keys, no telemetry: **the caller is the model**.
 
 ---
