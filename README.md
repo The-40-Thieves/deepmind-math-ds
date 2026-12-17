@@ -1,5 +1,7 @@
 # deepmind-math-ds
 
+[![deepmind-math-ds project overview](https://the40thieves.dev/og/card/deepmind-math-ds.svg?v=glass-1)](https://the40thieves.dev/deepmind-math-ds/)
+
 Unified **DeepMind Mathematics, Formal Verification, Graph Theory, Neural Algorithmic Reasoning, Combinatorial Optimization, and Data Science** MCP Server built on [FastMCP](https://github.com/jlowin/fastmcp).
 
 [Project page](https://the40thieves.dev/deepmind-math-ds/) · [Getting started](#installation) · [Issues](https://github.com/The-40-Thieves/deepmind-math-ds/issues)
