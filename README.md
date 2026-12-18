@@ -54,6 +54,8 @@ No embedded LLM, no hardcoded keys, no telemetry: **the caller is the model**.
 
 ## Installation
 
+Pick a tool before installing optional dependencies. For Lean verification, install Lean 4 and set `LEAN_BIN` if the executable is outside the default location. For geometry, point `ALPHAGEOMETRY_DIR` at your own checkout. The linked research projects describe upstream work. This server exposes the functions in [server.py](server.py), including an evaluator that runs caller-supplied code. Use trusted inputs.
+
 ```bash
 pip install -r requirements.txt
 ```
