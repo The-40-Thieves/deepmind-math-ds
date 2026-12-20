@@ -1,0 +1,36 @@
+---
+title: "Google services"
+description: "Understand the two network tools, how they choose a project and what to review before a request."
+---
+
+You can skip both tools for [graphs](/first-graph), [Lean and geometry](/verification). Neither service is needed for the server to list tools.
+
+<Warning>
+  These calls leave your machine and use Google credentials. A BigQuery job can incur charges, and search can consume quota. Confirm the project, permissions and acceptable data before approving a call. The Python execution tools inherit the server environment, so keep cloud access out of sessions that run untrusted code.
+</Warning>
+
+## Prepare the environment
+
+Use the server's virtual environment interpreter to install the client libraries you need. The BigQuery tool imports `google.cloud.bigquery`. Documentation search imports `google.auth`, its requests transport and `requests`.
+
+```bash
+python -m pip install google-cloud-bigquery google-auth requests
+```
+
+Set up [Application Default Credentials](https://docs.cloud.google.com/docs/authentication/application-default-credentials) for an authorized account. Check API availability for the selected project. Do not put credential contents in prompts, JSON arguments or repository files.
+
+## Forecast a time series
+
+`forecast_timesfm_bigquery` submits a query to [BigQuery AI.FORECAST](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/bigqueryml-syntax-ai-forecast). Prefer a fully qualified table name for `source_sql_or_table`. Supply the time column as `timestamp_col` and the numeric series as `data_col`.
+
+- An explicit `project_id` takes precedence over `GOOGLE_CLOUD_PROJECT` and the client default.
+- `horizon` defaults to 30 steps. `confidence_level` defaults to 0.95. Use `id_cols` to identify separate series.
+- Review table names, column names and any SQL before calling. The server constructs SQL from these inputs and submits the job immediately. It has no dry-run option.
+
+On success, the server returns the project, submitted query, total `row_count` and up to 200 rows under `forecasts`. The display limit does not cap query cost.
+
+## Search Google documentation
+
+`search_google_developer_knowledge` sends `query` to the [Developer Knowledge API](https://developers.google.com/knowledge). `page_size` defaults to five. The quota project is selected from `project_id`, `GOOGLE_CLOUD_QUOTA_PROJECT`, `GOOGLE_CLOUD_PROJECT` and then the default credentials project, in that order.
+
+Use public keywords and omit internal names or logs. The server returns the API payload under `results`. If access fails, check the account, API version and quota project before retrying.

@@ -1,0 +1,28 @@
+---
+title: "DeepMind Math DS"
+sidebarTitle: "Overview"
+description: "Use a local Model Context Protocol server for graphs, mathematical proofs and data tasks."
+---
+
+The `deepmind-math-ds` project connects an MCP client to six tools. You can order tasks using Python's standard library, check a proof with Lean or call a Google service with a separately configured account.
+
+<Warning>
+  The Python and evaluation tools execute code under the server's account. The subprocess inherits the environment and can access files and the network. Review all code before approval. A timeout limits duration and provides no security isolation.
+</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Connect your client" icon="plug" href="/getting-started">
+    Start a local stdio server with a small Python environment.
+  </Card>
+  <Card title="Order a dependency graph" icon="diagram-project" href="/first-graph">
+    Check a three-step workflow without a cloud account or external solver.
+  </Card>
+  <Card title="Verify a proof" icon="check" href="/verification">
+    Try a small Lean declaration and a geometry construction.
+  </Card>
+  <Card title="Review Google services" icon="cloud" href="/google-services">
+    Check account access, data handling and potential charges first.
+  </Card>
+</CardGroup>
+
+See the [tool reference](/tools) for arguments and return values. This community server is maintained by [The 40 Thieves](https://github.com/The-40-Thieves/deepmind-math-ds). The linked research projects have their own installation requirements.

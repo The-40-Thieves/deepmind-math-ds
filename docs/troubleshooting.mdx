@@ -1,0 +1,34 @@
+---
+title: "Troubleshooting"
+description: "Find the difference between an MCP startup problem, a missing dependency and an unsuccessful calculation."
+---
+
+## No tools appear
+
+Check that the two paths in the [client configuration](/getting-started) exist on the machine running the server. Run the following with the configured Python interpreter.
+
+```bash
+python -c "import sys, fastmcp, mcp; print(sys.executable)"
+```
+
+Compare the printed path to the client's `command`. Restart the client after editing its environment. A directly launched `server.py` can appear idle while it waits for stdio messages.
+
+## A Python tool returns ERROR
+
+Read `stderr`. A missing module usually means it was installed into a different interpreter or was never installed. Check `python -m pip show` followed by the package name with the server's interpreter. Test the small [dependency example](/first-graph) before adding third-party imports.
+
+`TIMEOUT` means the process exceeded its allowance. Reduce the example first. A longer timeout will not fix a missing dependency.
+
+## Lean reports a missing binary or import
+
+Set `LEAN_BIN` to the absolute executable, including `.exe` on Windows. Verify that executable works under the client account. A plain Lean example can succeed while a project-specific import fails because the server runs a temporary file outside your project build.
+
+## Geometry cannot load a problem
+
+Check `ALPHAGEOMETRY_DIR`, its data files and the required Python imports. A named problem must match the local benchmark files. A custom clause needs a `?` before its goal. Restart after changing the checkout because the server caches rules and definitions.
+
+## A Google tool fails
+
+First check whether the task needs a remote service at all. For a required call, review the [project selection and access requirements](/google-services). Before resubmitting a timed-out forecast, check BigQuery job history to avoid duplicate charges.
+
+When [reporting a problem](https://github.com/The-40-Thieves/deepmind-math-ds/issues), include the tool name, package versions and a minimal public example. Remove account identifiers, credential files, private paths and sensitive query data.

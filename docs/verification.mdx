@@ -1,0 +1,43 @@
+---
+title: "Check Lean and geometry proofs"
+description: "Choose the verifier that matches your input and interpret success, an incomplete proof or an exhausted search."
+---
+
+## Verify a Lean declaration
+
+Install [Lean 4](https://lean-lang.org/install/) separately. Run `lean --version` to confirm the selected toolchain works. The server looks for `lean` or `lean.exe` under `ELAN_HOME/bin`, defaulting to `~/.elan/bin`. Set `LEAN_BIN` to an absolute executable path in the server environment if yours differs. Restart the connection.
+
+Only verify trusted source. The server writes a temporary Lean file and invokes Lean directly. It does not set up a Lake project or install imported packages.
+
+Call `verify_lean4` with this small example.
+
+```json
+{
+  "lean_code": "example : (2 : Nat) + 3 = 5 := by decide",
+  "timeout": 60
+}
+```
+
+Expect `VALID_PROOF`, `exit_code` equal to zero and `has_sorry` equal to false. For `PROOF_FAILED`, inspect `messages`. The server also scans the source for the literal text `sorry`, so a comment containing that word can produce `VALID_WITH_SORRY` even when compilation succeeds.
+
+## Check a midpoint in AlphaGeometry
+
+Use a trusted [AlphaGeometry checkout](https://github.com/google-deepmind/alphageometry). Set `ALPHAGEOMETRY_DIR` to its absolute root containing `ddar.py`, `defs.txt` and `rules.txt`. This directory is added to Python's import path. Install the symbolic engine's imports in the server environment and restart it. The following packages covered the example with the tested checkout.
+
+```bash
+python -m pip install absl-py numpy scipy matplotlib
+```
+
+Run that command with the virtual environment's Python. Call `solve_alphageometry_ddar` with a construction, a question mark and a goal.
+
+```json
+{
+  "problem_or_name": "a b c = triangle a b c; d = midpoint d a b ? cong a d d b",
+  "max_level": 20,
+  "timeout": 10
+}
+```
+
+Here `d` is the midpoint of `a b`. The goal asks whether segments `a d` and `d b` have equal length. Look for `SOLVED`. A conclusion that follows directly from the construction can have a short proof trace.
+
+The tool also accepts a problem name from `imo_ag_30.txt` or `jgex_ag_231.txt`. Use the exact name in your checkout. A `SATURATED_UNSOLVED` result means this run did not derive the goal. It does not disprove it. Review the clause or provide a justified extra point through `auxiliary_constructions`.

@@ -1,0 +1,40 @@
+---
+title: "Tool reference"
+description: "Match each of the six registered MCP tools to its inputs, dependencies and side effects."
+---
+
+## Local tools
+
+| Tool | Required arguments | Behavior |
+| --- | --- | --- |
+| `solve_combinatorics_and_graphs` | `python_code` | Runs a Python script with the server interpreter. The default timeout is 120 seconds. |
+| `run_funsearch_eval` | `candidate_function_code`, `evaluator_harness_code` | Runs both snippets in the same script with a 30-second default timeout. |
+| `verify_lean4` | `lean_code` | Invokes Lean on a temporary file. The default timeout is 60 seconds. |
+| `solve_alphageometry_ddar` | `problem_or_name` | Loads a local AlphaGeometry checkout. Defaults to `max_level` 1000 and `timeout` 120. |
+
+Pass `timeout` in seconds. The Python tools run caller-supplied code in a subprocess and inherit the server's access to files, the network and environment variables. Use only code you have reviewed and keep the process unprivileged.
+
+### Evaluate one candidate
+
+`run_funsearch_eval` places the candidate before the harness. The harness must call the function and print the value you want to inspect.
+
+```json
+{
+  "candidate_function_code": "def score(n):\n    return n * n",
+  "evaluator_harness_code": "print([score(n) for n in range(4)])",
+  "timeout": 10
+}
+```
+
+The expected `stdout` is `[0, 1, 4, 9]`. This call tests one candidate. It does not run an evolutionary search or train a model.
+
+For both Python tools, inspect `status`, `exit_code`, `stdout` and `stderr`. On `TIMEOUT`, look for `timeout_sec` instead. For proof-specific statuses see [verification](/verification).
+
+## Remote tools
+
+| Tool | Required arguments | Access |
+| --- | --- | --- |
+| `forecast_timesfm_bigquery` | `source_sql_or_table`, `timestamp_col`, `data_col` | Runs a BigQuery job with the configured Google account. |
+| `search_google_developer_knowledge` | `query` | Sends search text to Google and uses API quota. |
+
+See [Google services](/google-services) for project selection and cost considerations. The [server source](https://github.com/The-40-Thieves/deepmind-math-ds/blob/main/server.py) defines the registered tool signatures.
