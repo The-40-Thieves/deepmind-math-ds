@@ -1,0 +1,40 @@
+---
+title: "Order a dependency graph"
+description: "Work out which steps can run first and read the result of a local Python tool call."
+---
+
+A publishing workflow has three tasks. Review depends on a draft, and publishing depends on review. Python's `graphlib` can find an order that respects both constraints.
+
+## Run the example
+
+After [connecting the server](/getting-started), select `solve_combinatorics_and_graphs`. Review the following input before sending it. The tool runs Python with the permissions of the server account. This example only imports the standard library and prints a result.
+
+```json
+{
+  "python_code": "from graphlib import TopologicalSorter\nsteps = {'publish': {'review'}, 'review': {'draft'}, 'draft': set()}\nprint(' -> '.join(TopologicalSorter(steps).static_order()))",
+  "timeout": 10
+}
+```
+
+In the dictionary, each key names a task and its set contains the tasks that must finish first. The empty set makes `draft` ready immediately.
+
+## Check the output
+
+Look for these fields in the result. The server also returns `elapsed_sec`, which varies by machine.
+
+```json
+{
+  "status": "SUCCESS",
+  "exit_code": 0,
+  "stdout": "draft -> review -> publish",
+  "stderr": ""
+}
+```
+
+A successful exit means the script completed. Check the order against your dependencies before using it. With independent tasks, several orders can be valid.
+
+## Try a change
+
+Add a `test` task that depends on `draft`, then make `publish` depend on both `test` and `review`. Either middle task can now come first. If you accidentally create a cycle, Python raises `CycleError` and the server returns `ERROR` with details in `stderr`.
+
+For a package outside the standard library, install it into the interpreter that runs the server. See [troubleshooting](/troubleshooting) for missing modules.

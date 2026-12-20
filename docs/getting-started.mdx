@@ -1,0 +1,81 @@
+---
+title: "Connect an MCP client"
+description: "Create a minimal virtual environment and launch the server over standard input and output."
+---
+
+## Prepare Python
+
+Use Git and Python 3.11 or newer. Choose a directory that your normal user account can write to.
+
+```bash
+git clone https://github.com/The-40-Thieves/deepmind-math-ds.git
+cd deepmind-math-ds
+```
+
+<Tabs>
+  <Tab title="Windows PowerShell">
+    ```powershell
+    py -3.13 -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install "fastmcp>=4.1.0" "mcp>=2.3.0"
+    ```
+    Replace `-3.13` if you use another supported Python version.
+  </Tab>
+  <Tab title="macOS and Linux">
+    ```bash
+    python3 -m venv .venv
+    .venv/bin/python -m pip install "fastmcp>=4.1.0" "mcp>=2.3.0"
+    ```
+  </Tab>
+</Tabs>
+
+These two packages and their dependencies are sufficient for the [first graph](/first-graph). The repository's `requirements.txt` also lists solver, numerical, machine learning and Google libraries. Install only the packages your examples import into the same environment. Lean and AlphaGeometry require [separate setup](/verification).
+
+## Register the server
+
+Use the absolute paths of the virtual environment interpreter and `server.py`. For clients with an `mcpServers` configuration, merge the entry into your existing settings.
+
+<Tabs>
+  <Tab title="Windows">
+    ```json
+    {
+      "mcpServers": {
+        "deepmind-math-ds": {
+          "command": "C:/tools/deepmind-math-ds/.venv/Scripts/python.exe",
+          "args": [
+            "C:/tools/deepmind-math-ds/server.py"
+          ],
+          "env": {
+            "PYTHONIOENCODING": "utf-8"
+          }
+        }
+      }
+    }
+    ```
+  </Tab>
+  <Tab title="macOS and Linux">
+    ```json
+    {
+      "mcpServers": {
+        "deepmind-math-ds": {
+          "command": "/home/alex/deepmind-math-ds/.venv/bin/python",
+          "args": [
+            "/home/alex/deepmind-math-ds/server.py"
+          ],
+          "env": {
+            "PYTHONIOENCODING": "utf-8"
+          }
+        }
+      }
+    }
+    ```
+    On macOS, a home directory usually starts with `/Users/`. Replace both example paths.
+  </Tab>
+</Tabs>
+
+Keep approval prompts enabled. Do not include cloud credentials for the local walkthrough. The server uses [standard input and output](https://gofastmcp.com/clients/transports), so your client launches it as a process. It does not need a listening port.
+
+## Check discovery
+
+Restart the connection and list tools in the client. You should see [six names](/tools), including `solve_combinatorics_and_graphs`. Discovery confirms the server loaded. Individual tools can still need a binary, checkout or cloud account.
+
+If discovery fails, check [interpreter paths and dependencies](/troubleshooting).
