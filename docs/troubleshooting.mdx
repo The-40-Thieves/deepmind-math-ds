@@ -13,6 +13,8 @@ python -c "import sys, fastmcp, mcp; print(sys.executable)"
 
 Compare the printed path to the client's `command`. Restart the client after editing its environment. A directly launched `server.py` can appear idle while it waits for stdio messages.
 
+If the import works in your terminal but the client still shows no tools, repeat the import check with the full interpreter path from `command` in place of `python`. A failure only on the second run points to a difference between the two Python environments. Check the packages in the client environment before changing the server script.
+
 ## A Python tool returns ERROR
 
 Read `stderr`. A missing module usually means it was installed into a different interpreter or was never installed. Check `python -m pip show` followed by the package name with the server's interpreter. Test the small [dependency example](/first-graph) before adding third-party imports.
